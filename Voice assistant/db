@@ -1,0 +1,52 @@
+CREATE DATABASE aura_ai;
+USE aura_ai;
+
+CREATE TABLE voice_logs (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT,
+  command TEXT,
+  response TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE subjects (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT,
+  subject_name VARCHAR(100)
+);
+
+CREATE TABLE dynamic_commands (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  trigger_phrase VARCHAR(255),
+  response TEXT
+);
+
+
+
+INSERT INTO dynamic_commands (trigger_phrase, response) VALUES
+('what is html', 'HTML stands for Hyper Text Markup Language'),
+('what is css', 'CSS is used to style web pages'),
+('what is javascript', 'JavaScript is used to make web pages interactive'),
+('open google', 'Opening Google in your browser');
+
+
+
+CREATE TABLE wiki_cache (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  query TEXT,
+  response TEXT
+);
+
+
+
+
+
+
+
+
+pip install flask
+pip install mysql-connector-python
+pip install wikipedia
+pip install duckduckgo-search
+
+python app.py

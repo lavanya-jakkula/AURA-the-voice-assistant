@@ -1,0 +1,13 @@
+flask
+mysql-connector-python
+wikipedia
+duckduckgo-search
+
+
+
+# pip install flask
+# pip install mysql-connector-python
+# pip install wikipedia
+# pip install duckduckgo-search
+
+# python app.py

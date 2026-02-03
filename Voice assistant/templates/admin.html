@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Panel – Aura</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f6f8;
+      padding: 20px;
+    }
+    h1 {
+      color: #333;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+    }
+    th, td {
+      padding: 10px;
+      border: 1px solid #ddd;
+    }
+    th {
+      background: #667eea;
+      color: white;
+    }
+    input, textarea, button {
+      padding: 8px;
+      margin: 5px 0;
+      width: 100%;
+    }
+    button {
+      background: #667eea;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    .delete {
+      background: #ff4d4d;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🛠 Admin Panel – Dynamic Commands</h1>
+
+<h2>Add New Command</h2>
+<form action="/add-command" method="POST">
+  <input type="text" name="trigger" placeholder="Trigger phrase (example: what is html)" required>
+  <textarea name="response" placeholder="Response text" required></textarea>
+  <button>Add Command</button>
+</form>
+
+<h2>Existing Commands</h2>
+<table>
+  <tr>
+    <th>ID</th>
+    <th>Trigger</th>
+    <th>Response</th>
+    <th>Update</th>
+    <th>Delete</th>
+  </tr>
+
+  {% for cmd in commands %}
+  <tr>
+    <form action="/update-command/{{cmd[0]}}" method="POST">
+      <td>{{cmd[0]}}</td>
+      <td><input type="text" name="trigger" value="{{cmd[1]}}"></td>
+      <td><textarea name="response">{{cmd[2]}}</textarea></td>
+      <td><button>Update</button></td>
+      <td>
+        <a href="/delete-command/{{cmd[0]}}">
+          <button type="button" class="delete">Delete</button>
+        </a>
+      </td>
+    </form>
+  </tr>
+  {% endfor %}
+</table>
+
+</body>
+</html>
+ 

@@ -1,0 +1,72 @@
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  height: 100vh;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.container {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(15px);
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  width: 90%;
+  max-width: 400px;
+}
+
+.voice-orb {
+  width: 140px;
+  height: 140px;
+  margin: 30px auto;
+  border-radius: 50%;
+  background: radial-gradient(circle, #00f2fe, #4facfe);
+  animation: pulse 2s infinite;
+  box-shadow: 0 0 30px #00f2fe;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+#mic-btn {
+  padding: 10px;
+  font-size: 15px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+}
+
+.transcript {
+  margin-top: 20px;
+  background: rgba(0,0,0,0.2);
+  padding: 10px;
+  border-radius: 10px;
+}
+
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+#stop-btn {
+  padding: 10px;
+  font-size: 15px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  background: #ff4d4d;
+  color: white;
+}
+
+#stop-btn:hover {
+  background: #e60000;
+}
